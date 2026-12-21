@@ -79,17 +79,16 @@
 
 <p>Climate emulation asks for something different. The distribution in space and time matters. A model that captures broad patterns in a compressed space can still struggle when those representations are decoded back into geographically specific values.</p>
 
-<p>I also looked at how the latent rollout drifted over a 20-year open-loop prediction. For the single start available in the 2080–2100 SSP245 window, latent L2 error was about 1.1 after one year and about 8.9 after 20 years—roughly <strong>8× farther from the encoded target</strong>. The model predicts each next state from its previous prediction, so it gets no new observed state to pull the rollout back toward the simulated trajectory.</p>
+<p>I also looked at how the latent rollout drifted over a 20-year open-loop prediction. For the single start available in the 2080–2100 SSP245 window, latent L2 error was about 1.1 after one year and about 8.9 after 20 years and that is roughly <strong>8× farther from the encoded target</strong>. The model predicts each next state from its previous prediction, so it gets no new observed state to pull the rollout back toward the simulated trajectory.</p>
 
 <p><img src="/assets/latent_drift_horizon.png" alt="Mean latent-space L2 error over the open-loop rollout, compared with the oracle latent motion." /></p>
 
-<p>In the real climate system, local variations in heat, wind, and moisture aren’t disposable background noise—they interact and compound. A tiny mistake in one year doesn’t just fade away; it snowballs. Because LeWorldModel has no built-in physical constraints (like energy or moisture conservation), nothing stops it from quietly hallucinating or deleting physics until the whole 20-year rollout goes off the rails. If you actually want a model to respect the planet, you need Physics-Informed Neural Networks (PINNs) or differentiable conservation layers—not a robot arm’s fever dream.</p>
+<p>In the real climate system, local variations in heat, wind, and moisture interact and compound. Which means that a tiny mistake in one year snowballs. Because LeWorldModel has no built-in physical constraints (like energy or moisture conservation), nothing stops it from quietly hallucinating or deleting physics until the whole 20-year rollout goes off the rails. If you actually want a model to respect the planet, you need Physics-Informed Neural Networks (PINNs) or differentiable conservation layers that make these constraints a matter of construction (say that five times fast).</p>
 
 <h2 id="what-i-got-out-of-it">What I got out of it</h2>
 
-<p>So, did I build the next great Earth-system simulator? Obviously not. A humble random forest still owns the ClimateBench leaderboard here.</p>
-
-<p>What I <em>did</em> get was a working end-to-end pipeline and a much clearer diagnosis than just shrugging and saying “the model was bad.” Seeing it track the global mean reasonably well while completely fumbling the spatial map makes the mismatch between robotics abstraction and climate physics concrete.</p>
+<p>So, did I build the next great Earth-system simulator? Obviously not. A humble random forest still owns the ClimateBench leaderboard here.
+But I think that seeing LeWM track the global mean reasonably well while completely fumbling the spatial map makes the mismatch between robotics abstraction and climate physics concrete. Which I think is interesting from a scientific perspective.</p>
 
 <p>Sometimes you just have to use the completely wrong tool for the job to see what breaks. Wasn’t penicillin invented this way? <em>(Don’t fact-check me.)</em></p>
 

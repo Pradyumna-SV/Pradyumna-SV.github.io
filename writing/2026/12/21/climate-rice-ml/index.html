@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Where did prehistoric humans live? | Pradyumna Sripada</title>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Where did prehistoric humans live?" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Can rice-growing climate predict where prehistoric people lived? Kind of. For boring reasons." />
+<meta name="twitter:description" property="og:description" content="Can rice-growing climate predict where prehistoric people lived? Kind of. For boring reasons." />
+<link rel="canonical" href="https://pradyumna-sv.github.io/writing/2026/12/21/climate-rice-ml/" />
+<meta property="og:url" content="https://pradyumna-sv.github.io/writing/2026/12/21/climate-rice-ml/" />
+<meta property="og:site_name" content="Pradyumna Sripada" />
+<meta property="og:image" content="https://pradyumna-sv.github.io/Pradyumna.jpg" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-21T00:00:00+00:00" />
+<meta property="article:modified_time" content="2026-12-21T00:00:00+00:00" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://pradyumna-sv.github.io/Pradyumna.jpg" />
+<meta name="twitter:title" content="Where did prehistoric humans live?" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2026-12-21T00:00:00+00:00","datePublished":"2026-12-21T00:00:00+00:00","description":"Can rice-growing climate predict where prehistoric people lived? Kind of. For boring reasons.","headline":"Where did prehistoric humans live?","image":"https://pradyumna-sv.github.io/Pradyumna.jpg","mainEntityOfPage":{"@type":"WebPage","@id":"https://pradyumna-sv.github.io/writing/2026/12/21/climate-rice-ml/"},"url":"https://pradyumna-sv.github.io/writing/2026/12/21/climate-rice-ml/"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <link type="application/atom+xml" rel="alternate" href="https://pradyumna-sv.github.io/feed.xml" title="Pradyumna Sripada" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>body { font-family: Inter, sans-serif; }</style>
+</head>
+<body class="flex min-h-screen flex-col bg-gray-100 text-gray-800">
+  <header class="border-b border-gray-200 bg-white">
+    <nav class="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-x-8 gap-y-3 px-6 py-4" aria-label="Main navigation">
+      <a href="/" class="text-lg font-bold text-gray-900 hover:text-blue-600">Pradyumna Sripada</a>
+      <div class="flex gap-5 text-sm font-medium sm:gap-6 sm:text-base">
+        
+        
+        
+          
+          
+        <a href="/" class="border-b-2 border-transparent pb-1 text-gray-500 hover:text-blue-600">About</a>
+          
+        
+          
+          
+        <a href="/projects/" class="border-b-2 border-transparent pb-1 text-gray-500 hover:text-blue-600">Projects</a>
+          
+        
+          
+          
+        <a href="/experience/" class="border-b-2 border-transparent pb-1 text-gray-500 hover:text-blue-600">Experience</a>
+          
+        
+          
+          
+        <a href="/writing/" class="border-b-2 border-blue-600 pb-1 text-gray-900" aria-current="page">Writing</a>
+          
+        
+      </div>
+    </nav>
+  </header>
+
+  <main class="mx-auto w-full max-w-4xl flex-1 px-6 py-10">
+<article class="mx-auto max-w-3xl rounded-xl bg-white p-8 shadow-sm ring-1 ring-gray-200 md:p-12">
+  <p class="text-sm text-gray-500"><time datetime="2026-12-21T00:00:00+00:00">December 21, 2026</time></p>
+  <h1 class="mt-3 text-3xl font-extrabold text-gray-900 md:text-4xl">Where did prehistoric humans live?</h1>
+  <div class="prose prose-lg mt-8 max-w-none leading-relaxed text-gray-700"><p>A few days ago I fell down a very normal, totally-not-procrastinating rabbit hole: can rice-growing climate predict where people settled in prehistoric East Asia?</p>
+
+<h2 id="why-rice">Why rice?</h2>
+
+<p>The intuition comes from the fact that rice produces a crazy high amount of calories per acre. It’s one of the most calorie-dense staple crops you can grow. At the same time, dry rice keeps for a long time in storage, since its water content is pretty low. Rice also has pretty specific growing conditions. You need enough accumulated warmth over the growing season (growing degree days above 10°C, or GDD₁₀) and enough water within a rainfall band. So in theory, you can take a paleoclimate map, compute a climate-only layer of <em>“where rice could actually grow,”</em> and ask a straightforward ML question: does adding rice suitability explain prehistoric archaeological sites better than raw climate alone?</p>
+
+<p>The answer is as always - it depends.</p>
+
+<h2 id="the-setup">The setup</h2>
+
+<p>You could just download a ready-made historical population and land-use grid like HYDE (Klein Goldewijk et al., 2017), but HYDE’s past cropland is itself estimated from its population numbers, so using one to predict the other would be circular. So, I stitched together independent pieces on a clean 1° × 1° grid over East Asia (18–54°N, 95–145°E, giving 1,100 land cells):</p>
+
+<ul>
+  <li><strong>Sites.</strong> Radiocarbon dates come from <code class="language-plaintext highlighter-rouge">p3k14c</code> (Bird et al., 2022), a big public database of archaeological radiocarbon dates. A radiocarbon age is our guess of the dates based on the amount of carbon-14 in a given sample assuming it remains constant in the air. It is a guess because that number has changed over time. The <code class="language-plaintext highlighter-rouge">IntCal20</code> curve (Reimer et al., 2020) corrects for this to give us a range of possible dates, of which one approach is to simply take the median. That leaves 4,003 East Asian dates between 6,000 and 2,000 years ago.</li>
+  <li><strong>Climate.</strong> Monthly temperature and precipitation at 4,000 years ago, the middle of that window, from Beyer et al. (2020), averaged from 0.5° to 1° cells.</li>
+  <li><strong>Rice.</strong> Annual GDD₁₀, with 2,500 and 2,900 GDD cutoffs based on published minimum heat requirements for early-maturing temperate and tropical <em>O. japonica</em> rice, respectively (<a href="https://doi.org/10.1371/journal.pone.0130430">d’Alpoim Guedes, Jin &amp; Bocinsky, 2015</a>). These are cultivar-group-specific thermal thresholds, not universal rice suitability limits. The paper computes GDD₁₀ from daily temperatures; I only had monthly means, so my version is an approximation. I also used a rainfed suitability index in the style of EcoCrop, the UN Food and Agriculture Organization’s (FAO) database of crop growing conditions.</li>
+  <li><strong>Target.</strong> log(1 + unique site locations) per cell. You have to deduplicate, because one well-studied site can have dozens of radiocarbon dates. Count dates naively and a single busy dig looks like a city - the equivalent of finding Shanghai in Xinjiang. I counted unique coordinates (rounded to about a kilometre) instead. Only 230 of the 1,100 cells (about 21%) have any sites at all.</li>
+</ul>
+
+<p>I used Ridge and Gradient Boosting, each run three ways: <code class="language-plaintext highlighter-rouge">Climate</code>, <code class="language-plaintext highlighter-rouge">Climate + Rice</code>, and <code class="language-plaintext highlighter-rouge">Climate + Smooth Noise</code> (20 spatially smoothed random fields as a placebo).</p>
+
+<h2 id="a-big-caveat">A big caveat</h2>
+
+<p>One confounder here is that radiocarbon dates measure where archaeologists dug and funded lab work, not where people lived. One glance at the map shows that some of the brightest hotspots sit in northern Japan (dense Jōmon hunter-gatherer records) and along the Yellow River (millet farmers). These are both well outside the rainfed rice zone, while the Korean Peninsula glows bright blue on the suitability map and has literally one date in the database. So my experiments in this post are just experiments; there are far better people to talk to about this - people with real archaeology PhDs.</p>
+
+<p><img src="/assets/mvp_east_asia_map.png" alt="East Asia 4,000 BP rice suitability vs. p3k14c site proxy" /></p>
+
+<h2 id="random-cv-says-climate-works">Random CV says climate works</h2>
+
+<p>On the naive baseline, which is standard random 5-fold cross-validation, Gradient Boosting with climate features alone pulls an R² of 0.18 (<code class="language-plaintext highlighter-rouge">0.183</code>) and a PR-AUC of 0.63 (<code class="language-plaintext highlighter-rouge">0.626</code>) against a 0.21 (<code class="language-plaintext highlighter-rouge">0.209</code>) occupancy base rate - roughly 3× random chance. On a noisy, zero-inflated archaeological dataset spanning four millennia, that is genuinely respectable. So cue the rocket emoji on a screenshot, history is solved.</p>
+
+<h2 id="the-cliff">The cliff</h2>
+
+<p>Unfortunately, cells on a map are not iid (independent and identically distributed). Neighbouring cells have nearly the same climate and similar site counts. If cell <code class="language-plaintext highlighter-rouge">(31°N, 120°E)</code> is in your training set and <code class="language-plaintext highlighter-rouge">(31°N, 121°E)</code> is in your test set, your model can just copy the neighbour; it doesn’t have to actually understand how paleoclimate affects anything.</p>
+
+<p>So I held out whole regions instead: 5°×5° spatial blocks, then 6° blocks with a 2° exclusion buffer around the test region, then 8° blocks with a 4° buffer. Here Gradient Boosting (climate only) loses performance fast:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Split</th>
+      <th style="text-align: right">R²</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Random</td>
+      <td style="text-align: right"><code class="language-plaintext highlighter-rouge">0.18</code></td>
+    </tr>
+    <tr>
+      <td>5° blocks</td>
+      <td style="text-align: right"><code class="language-plaintext highlighter-rouge">0.11</code></td>
+    </tr>
+    <tr>
+      <td>6° / 2° buffer</td>
+      <td style="text-align: right"><code class="language-plaintext highlighter-rouge">0.02</code></td>
+    </tr>
+    <tr>
+      <td>8° / 4° buffer</td>
+      <td style="text-align: right"><code class="language-plaintext highlighter-rouge">−0.16</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The obvious objection is training size. Adding a 4° moat around every 8° test block is brutal - on average, the 8°/4° split only leaves 42% of land cells in the training fold (versus 80% for random CV). Maybe the model didn’t fail because of geography; maybe I just starved it of data?</p>
+
+<p>So I randomly subsampled the training set down to the exact same 42% under random CV. The score barely moved: R² = 0.175. So no, it isn’t training size, it’s the fact that we are holding out whole regions. (To be fair, two things are mixed together here: spatial leakage, yes, but also held-out regions having climates the model never saw, and being dug up more or less intensively than the training regions.)</p>
+
+<p>At 8°/4°, where R² sinks to <code class="language-plaintext highlighter-rouge">−0.16</code> (officially worse than just predicting the held-out region’s own average), PR-AUC is still <code class="language-plaintext highlighter-rouge">0.385</code> - roughly 1.8× the 0.21 base rate. Translation: the model still <em>ranks</em> occupied cells better than chance in unfamiliar regions; it is just very very wrong about the density scale when it crosses into a new part of the map.</p>
+
+<p><img src="/assets/mvp_results_panels_1_2.png" alt="Spatial validation cliff (Panels 1–2)" /></p>
+
+<h2 id="so-does-rice-help">So does rice help?</h2>
+
+<p>Okay, so what about the actual question?</p>
+
+<p>The answer again is that it depends - adding rice doesn’t make gradient boosting any better, it brings Ridge up to the level of gradient boosting (PR-AUC 0.30 → 0.43 at the 6°/2° buffer, where gradient boosting already sits at 0.43, and smooth noise only gets Ridge to 0.31). So rice information doesn’t add anything that gradient boosting can’t already work out from the climate features. In this case rice acts as a nonlinear feature transform, and we sort of know that a hand-built nonlinear transform can help a linear model.</p>
+
+<p>Just to double check, I ran the same Ridge check on the contiguous US over the same 6,000–2,000 years ago window, a place where Asian rice wasn’t grown at all. (North America did have wild rice, but that’s a different plant, <em>Zizania</em>, harvested around the Great Lakes, nowhere near what these features describe. Also, <code class="language-plaintext highlighter-rouge">p3k14c</code> blurs some US site locations to county centres, so treat the US numbers as rougher.) So it would be pretty suspicious if knowledge of rice helped. In R², the “rice” features <em>still</em> boosted Ridge under random CV (<code class="language-plaintext highlighter-rouge">0.163 → 0.209</code>) and 5° blocks (<code class="language-plaintext highlighter-rouge">0.102 → 0.143</code>), before washing out under 6°/2° buffering (<code class="language-plaintext highlighter-rouge">0.009 → 0.002</code>). So we see that warm-season nonlinearities help linear models bend climate pretty much anywhere, rice or no rice.</p>
+
+<p><img src="/assets/mvp_results_panel_3.png" alt="Ridge vs. Gradient Boosting feature comparison at 6°/2° buffer (Panel 3)" /></p>
+
+<h2 id="what-this-cant-tell-you">What this can’t tell you</h2>
+
+<p>Knowing rice <em>could</em> grow somewhere 4,000 years ago doesn’t tell you whether anyone was actually farming it there. A real test would need dated archaeobotanical evidence of <em>when</em> rice arrived in each region, before-and-after temporal comparisons around arrival, and clean contrasts with regions rice never reached. All very much not possible with a static paleoclimate snapshot.</p>
+
+<h2 id="what-i-got-out-of-it">What I got out of it</h2>
+
+<p>I’ll be honest: I kind of knew how this would end before I started. Rice was going to look like it helped, and it was probably going to be for some boring reason. That’s exactly what happened. The “rice” features are just thresholds on temperature and rainfall, so they help a linear model that can’t draw those thresholds itself, and they help it even in a place that never grew Asian rice.</p>
+
+<p>How much the answer moved with the split did surprise me a little. Depending on how I carve up the map, R² goes from 0.18 to −0.16 for the same data and model. To me this is another example of spatial data being slightly odd. You cannot just assume nearby points are independent.</p>
+
+<h2 id="references">References</h2>
+
+<ul>
+  <li>Beyer, R. M., Krapp, M., &amp; Manica, A. (2020). High-resolution terrestrial climate, bioclimate and vegetation for the last 120,000 years. <em>Scientific Data</em>, 7, 236. <a href="https://doi.org/10.1038/s41597-020-0552-1">doi:10.1038/s41597-020-0552-1</a>. Dataset: <a href="https://doi.org/10.6084/m9.figshare.12293345.v4">doi:10.6084/m9.figshare.12293345.v4</a>.</li>
+  <li>Bird, D., et al. (2022). p3k14c, a synthetic global database of archaeological radiocarbon dates. <em>Scientific Data</em>, 9, 27. <a href="https://doi.org/10.1038/s41597-022-01118-7">doi:10.1038/s41597-022-01118-7</a>.</li>
+  <li>d’Alpoim Guedes, J., Jin, G., &amp; Bocinsky, R. K. (2015). The impact of climate on the spread of rice to north-eastern China: A new look at the data from Shandong Province. <em>PLOS ONE</em>, 10(6), e0130430. <a href="https://doi.org/10.1371/journal.pone.0130430">doi:10.1371/journal.pone.0130430</a>. Source of the 2,500 GDD₁₀ (early-ripening temperate <em>japonica</em>) and 2,900 GDD₁₀ (early-ripening tropical <em>japonica</em>) minimum heat requirements.</li>
+  <li>Klein Goldewijk, K., Beusen, A., Doelman, J., &amp; Stehfest, E. (2017). Anthropogenic land use estimates for the Holocene – HYDE 3.2. <em>Earth System Science Data</em>, 9, 927–953. <a href="https://doi.org/10.5194/essd-9-927-2017">doi:10.5194/essd-9-927-2017</a>.</li>
+  <li>Reimer, P. J., et al. (2020). The IntCal20 Northern Hemisphere radiocarbon age calibration curve (0–55 cal kBP). <em>Radiocarbon</em>, 62(4), 725–757. <a href="https://doi.org/10.1017/RDC.2020.41">doi:10.1017/RDC.2020.41</a>.</li>
+  <li>FAO EcoCrop database: <a href="https://gaez.fao.org/pages/ecocrop">gaez.fao.org</a>.</li>
+</ul>
+</div>
+</article>
+<p class="mx-auto mt-6 max-w-3xl"><a href="/writing/" class="font-medium text-blue-600 hover:underline">← All writing</a></p>
+
+  </main>
+
+  <footer class="border-t border-gray-200 py-6 text-center text-sm text-gray-500">
+    <a href="mailto:svpradyumna01@gmail.com" class="hover:text-blue-600">svpradyumna01@gmail.com</a>
+    · © 2026 Pradyumna Sripada
+  </footer>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I took a model built to help robot arms move blocks, fed it climate simulations, and compared the result with ClimateBench’s random-forest baseline.">
+  <title>I asked a robot world model to predict climate | Pradyumna Sripada</title>
+  <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>body { font-family: Inter, sans-serif; }</style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+  <header class="bg-white shadow-md">
+    <nav class="mx-auto flex max-w-3xl items-center justify-between px-6 py-4" aria-label="Main navigation">
+      <a href="/" class="font-bold text-gray-900 hover:text-blue-600">Pradyumna Sripada</a>
+      <a href="/writing/" class="font-medium text-blue-600 hover:underline">All writing</a>
+    </nav>
+  </header>
+  <main class="mx-auto max-w-3xl px-6 py-12">
+    <article class="rounded-xl bg-white p-8 shadow-lg md:p-12">
+      <p class="text-sm text-gray-500"><time datetime="2026-12-20T00:00:00+00:00">December 20, 2026</time></p>
+      <h1 class="mt-3 text-3xl font-extrabold text-gray-900 md:text-4xl">I asked a robot world model to predict climate</h1>
+      <div class="prose prose-lg mt-8 max-w-none leading-relaxed text-gray-700"><p>LeWorldModel is a 15-million-parameter model designed to help robotic arms move blocks around by looking at pixels. So, naturally, I gave it decades of climate simulations and asked it to predict global temperature patterns.</p>
+
+<p>And I am shocked-<em>shocked!</em>-that it did not solve global warming.</p>
+
+<p>World models are having a moment. The pitch is that a model can learn how an environment changes, then use that learned picture of the world to predict what happens next. If the “world” is a robot moving blocks, that sounds useful. If the world is the climate, surely predicting what greenhouse-gas forcing does to temperature maps should be a breeze, right?</p>
+
+<p>Terrible logic (Actually horrible). Here’s what happened.</p>
+
+<h2 id="turning-climate-simulations-into-a-world-model-dataset">Turning climate simulations into a world-model dataset</h2>
+
+<p>ClimateBench contains simulated climate data from NorESM2, including annual surface-air-temperature maps and the forcing associated with different scenarios. LeWorldModel expects an image-like observation and an action for each step, so I wrote a converter to turn the gridded NetCDF data into HDF5 training episodes.</p>
+
+<p>For this experiment, the observation was a global surface-air-temperature (<code class="language-plaintext highlighter-rouge">tas</code>) map and the action was greenhouse-gas forcing. The model learned a sequence of annual climate states conditioned on that forcing. I then froze the encoder, trained a decoder to turn its latent representations back into temperature maps, and evaluated the decoded predictions against the SSP245 test scenario (greenhouse gas emissions peak around mid-century and stabilize at an additional radiative forcing of 4.5 W/m² by 2100 A.K.A. Sky fire get big. Earth get warm. Tribe live… maybe.)</p>
+
+<p>A robot benchmark does not come with a “climate mode” button (I still argue that if you’re gonna call it a world model, it should…..model the world….). I had to make the formats meet first: NetCDF to HDF5, climate fields to image-shaped inputs, forcing to actions, latent predictions back to maps. And after chanelling my inner Mario, the plumbing was done.</p>
+
+<h2 id="the-scorecard">The scorecard</h2>
+
+<p>I evaluated the 2080–2100 part of the SSP245 test data. ClimateBench reports a spatial score and a global score, then combines them as:</p>
+
+<p><code class="language-plaintext highlighter-rouge">Total = Spatial NRMSE + 5 × R2E</code></p>
+
+<p>Spatial NRMSE measures the weighted error between the time-averaged temperature maps. R2E measures error in the global-mean temperature trajectory. Here’s the comparison for <code class="language-plaintext highlighter-rouge">tas</code>:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Model</th>
+      <th style="text-align: right">Spatial NRMSE</th>
+      <th style="text-align: right">R2E</th>
+      <th style="text-align: right">Total</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>LeWorldModel + decoder</td>
+      <td style="text-align: right">0.8899</td>
+      <td style="text-align: right">0.0315</td>
+      <td style="text-align: right"><strong>1.0475</strong></td>
+    </tr>
+    <tr>
+      <td>ClimateBench random forest</td>
+      <td style="text-align: right">0.1076</td>
+      <td style="text-align: right">0.0584</td>
+      <td style="text-align: right"><strong>0.3996</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The random forest wins the total score by a lot. The interesting detail is that the LeWorldModel run has the lower R2E, but much worse spatial NRMSE. It follows the global-mean temperature trajectory better on this score, while doing a poorer job of reproducing the spatial pattern. Once ClimateBench weights the global score by five and adds the spatial score, the random forest comes out ahead.</p>
+
+<p>A basic Random Forest beating a much fancier model on a structured prediction task is a pain many FinTech data scientists know intimately: sometimes you carefully train an LSTM and an XGBoost model strolls in and takes the benchmark.</p>
+
+<h2 id="why-try-this-at-all">Why try this at all?</h2>
+
+<p>For science of course! To be fair to LeWorldModel, it is built for abstraction. It learns a compressed representation of what it sees and predicts in that latent space. That’s great where a robot needs a useful model of what happens when it moves.</p>
+
+<p>Climate emulation asks for something different. The distribution in space and time matters. A model that captures broad patterns in a compressed space can still struggle when those representations are decoded back into geographically specific values.</p>
+
+<p>I also looked at how the latent rollout drifted over a 20-year open-loop prediction. For the single start available in the 2080–2100 SSP245 window, latent L2 error was about 1.1 after one year and about 8.9 after 20 years—roughly <strong>8× farther from the encoded target</strong>. The model predicts each next state from its previous prediction, so it gets no new observed state to pull the rollout back toward the simulated trajectory.</p>
+
+<p><img src="/assets/latent_drift_horizon.png" alt="Mean latent-space L2 error over the open-loop rollout, compared with the oracle latent motion." /></p>
+
+<p>In the real climate system, local variations in heat, wind, and moisture aren’t disposable background noise—they interact and compound. A tiny mistake in one year doesn’t just fade away; it snowballs. Because LeWorldModel has no built-in physical constraints (like energy or moisture conservation), nothing stops it from quietly hallucinating or deleting physics until the whole 20-year rollout goes off the rails. If you actually want a model to respect the planet, you need Physics-Informed Neural Networks (PINNs) or differentiable conservation layers—not a robot arm’s fever dream.</p>
+
+<h2 id="what-i-got-out-of-it">What I got out of it</h2>
+
+<p>So, did I build the next great Earth-system simulator? Obviously not. A humble random forest still owns the ClimateBench leaderboard here.</p>
+
+<p>What I <em>did</em> get was a working end-to-end pipeline and a much clearer diagnosis than just shrugging and saying “the model was bad.” Seeing it track the global mean reasonably well while completely fumbling the spatial map makes the mismatch between robotics abstraction and climate physics concrete.</p>
+
+<p>Sometimes you just have to use the completely wrong tool for the job to see what breaks. Wasn’t penicillin invented this way? <em>(Don’t fact-check me.)</em></p>
+
+<p><strong>Code:</strong> <a href="https://github.com/Pradyumna-SV/LeWM-X-ClimateBench">LeWM-X-ClimateBench on GitHub</a></p>
+
+<p><strong>Benchmark:</strong> <a href="https://github.com/duncanwp/ClimateBench">ClimateBench</a></p>
+</div>
+    </article>
+  </main>
+  <footer class="py-8 text-center text-sm text-gray-500">© 2026 Pradyumna Sripada</footer>
+</body>
+</html>

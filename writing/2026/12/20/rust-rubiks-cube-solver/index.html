@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Spend months practicing in eighth grade, fail to break 20 seconds, wait a few years, then write a Rust solver.">
+  <title>How to finally get a sub-20-second Rubik’s Cube solve | Pradyumna Sripada</title>
+  <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>body { font-family: Inter, sans-serif; }</style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+  <header class="bg-white shadow-md">
+    <nav class="mx-auto flex max-w-3xl items-center justify-between px-6 py-4" aria-label="Main navigation">
+      <a href="/" class="font-bold text-gray-900 hover:text-blue-600">Pradyumna Sripada</a>
+      <a href="/writing/" class="font-medium text-blue-600 hover:underline">All writing</a>
+    </nav>
+  </header>
+  <main class="mx-auto max-w-3xl px-6 py-12">
+    <article class="rounded-xl bg-white p-8 shadow-lg md:p-12">
+      <p class="text-sm text-gray-500"><time datetime="2026-12-20T00:00:00+00:00">December 20, 2026</time></p>
+      <h1 class="mt-3 text-3xl font-extrabold text-gray-900 md:text-4xl">How to finally get a sub-20-second Rubik’s Cube solve</h1>
+      <div class="prose prose-lg mt-8 max-w-none leading-relaxed text-gray-700"><p>How to finally get a sub-20-second Rubik’s Cube solve:</p>
+
+<ol>
+  <li>Spend months practicing in eighth grade.</li>
+  <li>Fail to break 20 seconds.</li>
+  <li>Wait a few years.</li>
+  <li>Build a Rust-based algorithm solver that does it for you in milliseconds.</li>
+</ol>
+
+<p>I built a Rubik’s Cube solver in Rust. The engine implements Herbert Kociemba’s two-phase algorithm, uses symmetry reductions to prune the search, and can be exposed to JavaScript through WebAssembly.</p>
+
+<p>The solver handles a cube state as a search problem. The naïve idea is essentially to try move sequences until the cube is solved…..which is not much of a plan. The number of possible cube states is enormous (around 43 quintillion), and the number of sequences grows rapidly with every extra move. The useful question is how to represent the state and rule out huge parts of the search before exploring them. If the reader has ever heard of the chess world and dived into the deep deep rabbithole that is the programming of the chess bot - stockfish, then the reader must have inevitably heard of alpha-beta pruning and quiescence search. This is the idea I’m playing with here. I also implore the reader to reflect on why they have betrayed the sacred covenant of chess to wander about in cubism.</p>
+
+<h2 id="kociembas-two-phase-search">Kociemba’s two-phase search</h2>
+
+<p>Kociemba’s algorithm splits solving into two searches. In phase one, the solver finds moves that bring the cube into a subgroup with useful properties. In phase two, it searches from that subgroup to the solved state. Specifically, phase one gets the cube into the Domino subgroup which describes a state where all corners and edges are properly oriented, and the middle-layer edges are back in the middle slice. From there, phase two only needs a restricted set of moves (U, D, R², L², F², B²) to finish the solution.</p>
+
+<p>This works because phase one does not need to finish the solve; it needs to reach a more manageable kind of state. The split gives the search structure and lets each phase use coordinates and pruning information suited to its own goal.</p>
+
+<h2 id="coordinates-tables-and-pruning">Coordinates, tables, and pruning</h2>
+
+<p>A cube has a lot of detail, but the search does not need to repeatedly manipulate every sticker as a giant object. I represent the state with coordinates that capture the information relevant to each phase. Applying a move updates those coordinates.</p>
+
+<p>Instead of recomputing every transition from scratch, the solver uses precomputed move tables. Given a coordinate and a move, it can look up the next coordinate. This makes the inner search loop much cheaper. Obviously you trade off memory for time here.</p>
+
+<p>Move tables answer “what state do I get if I apply this move?” Pruning tables answer a different question: “what is the minimum number of moves I must still need to reach the goal?” If the lower bound is already greater than the remaining search depth, there is no point continuing down that branch. It gets cut off.</p>
+
+<p>The search also avoids redundant move sequences. Applying the same face twice as two separate moves is needless because you could represent that as one move. Some adjacent-face move orders can also be canonicalized, so the solver does not spend time exploring equivalent paths in different orders.</p>
+
+<p>Then there are even more symmetry reductions. I use the D4 symmetry group to treat symmetric states as equivalent where the search allows it. Fewer duplicate states means less repeated work. The cube already has enough possible states without me asking - “Hey man! the thing you just did yeah, search that again.”</p>
+
+<h2 id="rust-webassembly-and-the-table-size-trade-off">Rust, WebAssembly, and the table-size trade-off</h2>
+
+<p>Rust was a good fit for the core solver: the state representation, table lookups, and search all benefit from tight control over how data is stored and processed. I used <code class="language-plaintext highlighter-rouge">wasm-bindgen</code> to expose the solver to JavaScript, which makes it possible to connect the same core implementation to a browser-facing app. (To be fair, any language can be used, I was trying to crab-pill myself here to see what the fuss was all about. Like the average man, I remain impressed with the compiler yet frustrated with the syntax.)</p>
+
+<p>The precomputed tables have a cost: they take space. The embedded-table build is about 7.4 MB, while the base WebAssembly build without those tables is under 100 KB. That is a real engineering trade-off. Embedded tables make them available immediately; a smaller base build means the tables need to be supplied another way. The algorithm is not the only thing that has to fit, you do need to ensure that the whole thing you ship fits in the memory you allow.</p>
+
+<h2 id="results">Results</h2>
+
+<p>In the project’s benchmark, I tested 100 randomly generated scrambles of 25 moves. The solver solved all 100. The solutions averaged about 20.5 moves, with the longest at 22. I got an average solve time of 37.88 ms on an Intel Core i7-1255U for that benchmark.</p>
+
+<p>It is quite satisfying seeing all the small decisions work together: state compaction, pre-computed move tables, pruning bounds, and the way symmetry reduction works with move filtering to keep the search from repeating itself.</p>
+
+<p>So I still didn’t get my sub-20-second solve yet (Believe me I am trying!). I did, however, get a Rust solver to do the hard part for me.</p>
+
+<p><strong>Code:</strong> <a href="https://github.com/Pradyumna-SV/wasm-rubiks-solver">GitHub</a></p>
+
+<p><strong>Live Demo:</strong> <a href="https://pradyumna-sv.github.io/wasm-rubiks-solver/">Try it</a></p>
+
+</div>
+    </article>
+  </main>
+  <footer class="py-8 text-center text-sm text-gray-500">© 2026 Pradyumna Sripada</footer>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How do you teach a computer to see? Start with pixels, build up to visual patterns, and don’t forget that the model is still just looking at numbers.">
+  <title>The fascinating world of computer vision | Pradyumna Sripada</title>
+  <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>body { font-family: Inter, sans-serif; }</style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+  <header class="bg-white shadow-md">
+    <nav class="mx-auto flex max-w-3xl items-center justify-between px-6 py-4" aria-label="Main navigation">
+      <a href="/" class="font-bold text-gray-900 hover:text-blue-600">Pradyumna Sripada</a>
+      <a href="/writing/" class="font-medium text-blue-600 hover:underline">All writing</a>
+    </nav>
+  </header>
+  <main class="mx-auto max-w-3xl px-6 py-12">
+    <article class="rounded-xl bg-white p-8 shadow-lg md:p-12">
+      <p class="text-sm text-gray-500"><time datetime="2026-12-20T00:00:00+00:00">December 20, 2026</time></p>
+      <h1 class="mt-3 text-3xl font-extrabold text-gray-900 md:text-4xl">The fascinating world of computer vision</h1>
+      <div class="prose prose-lg mt-8 max-w-none leading-relaxed text-gray-700"><p>How do we see? It’s a question scientists have been asking for centuries, from Robert Hooke’s early microscope observations to the work of David Hubel and Torsten Wiesel on the visual cortex. We take it for granted that we can recognize objects, colors, brightness, and even things like body language. But how do we do it? And, more importantly for this post, how do we teach a computer to do it?</p>
+
+<h2 id="from-the-eye-to-the-pixel-grid">From the eye to the pixel grid</h2>
+
+<p>The human eye is often compared to a camera. Light from a scene enters the eye and forms an image on the retina. Cells in the retina respond to that light, and the visual system processes the resulting signals so we can make sense of the scene. The comparison is useful, although what happens after light reaches the retina is much more complicated than a camera simply saving a picture.</p>
+
+<p>A computer needs an image in a form it can process: numbers. A digital image is represented as a grid of pixels. Each pixel stores one or more values; a color image commonly uses red, green, and blue channels, while a grayscale image stores an intensity value. A computer does not receive “a dog,” “a sunset,” or “that one weird thing in the background.” It receives numbers arranged across a grid.</p>
+
+<p>The number of pixels affects resolution. More pixels can preserve finer detail, but they also mean more values to process. Each pixel is also influenced by how the image was captured and converted: lighting, sensors, color representation, and preprocessing all play a part. When an image is resized, interpolation estimates values for the new grid using nearby pixels. So the model isn’t just looking at an untouched scene; it’s looking at a particular digital representation of one.</p>
+
+<p>Computer vision takes that grid and tries to produce something useful: a category, object locations, a segmentation mask, recognized text, an estimate of depth, or a description of a scene. The task determines what the model has to learn and what counts as a good answer.</p>
+
+<h2 id="how-do-we-get-from-pixels-to-objects">How do we get from pixels to objects?</h2>
+
+<p>A classic way to think about recognition is as a sequence of steps. First, get the image into the system. Then find useful features—edges, corners, curves, lines, or spots. Next, identify regions or objects, label them, and compare what was found with known patterns. Finally, report what the system recognized.</p>
+
+<p>That process can be summarized like this:</p>
+
+<ol>
+  <li><strong>Image input:</strong> give the system an image.</li>
+  <li><strong>Feature extraction:</strong> find patterns that might be useful, such as edges, corners, and textures.</li>
+  <li><strong>Segmentation or localization:</strong> identify regions of interest or estimate where objects appear.</li>
+  <li><strong>Matching and classification:</strong> decide which patterns or categories fit the detected information.</li>
+  <li><strong>Description or recognition:</strong> produce the task’s output, such as an object label, text, or scene description.</li>
+</ol>
+
+<p>Traditional systems often made these stages explicit. A hand-designed edge detector could find changes in brightness; later steps could use those edges to identify shapes. The benefit was that the pieces were understandable. The drawback was that writing down useful features for every new problem was hard, and hand-designed features did not always capture the variation in real images.</p>
+
+<p>Deep-learning systems often learn features from examples instead. The steps can be combined inside one model, but the basic problem hasn’t changed: the system has to turn pixel patterns into useful descriptions. Object recognition, for example, means finding parts of an image whose properties and relationships match the object categories the model has learned. Easier said than done when the same object can look different in every photo.</p>
+
+<h2 id="convolutional-neural-networks-sliding-filters-over-an-image">Convolutional neural networks: sliding filters over an image</h2>
+
+<p>Convolutional neural networks, or CNNs, became one of the most successful approaches to image recognition because they take advantage of the fact that images have spatial structure. Nearby pixels are related; the model should be able to find a visual pattern whether it appears on the left or right side of the image.</p>
+
+<p>A convolutional layer applies learnable filters—also called kernels—to local neighborhoods. A filter slides across the image and computes a weighted sum of the pixel values it covers. At each location, it produces a value in a feature map. One filter might respond to a particular kind of edge; another might respond to a texture or color pattern. The network learns the filters during training rather than asking us to manually specify every visual feature.</p>
+
+<p>Early layers tend to capture relatively simple patterns. Deeper layers combine those patterns into more complex structures, such as shapes and object parts. A CNN doesn’t start out knowing what an eye or a wheel is. It builds increasingly useful representations from the training examples and the task’s feedback.</p>
+
+<p>One important trick is <strong>weight sharing</strong>. The same filter is used across many locations in the image. That means the network can detect a pattern without learning a separate copy of the filter for every possible position. It reduces the number of parameters and makes the representation naturally sensitive to patterns that show up in different places.</p>
+
+<p>CNNs also often reduce the size of their feature maps as they go. Max-pooling is one way: slide a small window across a feature map and keep the largest value in each region. Strided convolutions can also downsample. Smaller feature maps reduce computation and can make the model less sensitive to small shifts in position. The trade-off is that downsampling discards some spatial detail. That’s fine for some tasks; it can be a problem when precise boundaries or tiny objects matter.</p>
+
+<p>At the end of a classification network, the learned features are mapped to scores for different classes. During supervised training, the model compares its predictions with labeled examples and adjusts its weights using backpropagation and gradient-based optimization. Repeat this across many examples, and the model learns features that help with the task.</p>
+
+<p>Notice the wording: <em>help with the task</em>. A model learns what the training objective rewards. If the dataset contains a shortcut—a background that reliably appears with one class, for example—the model may learn to use it. Good accuracy does not automatically mean the network learned the concept we hoped it would.</p>
+
+<h2 id="more-than-classification">More than classification</h2>
+
+<p>Object recognition is one important task, but computer vision covers a lot more.</p>
+
+<ul>
+  <li><strong>Classification</strong> asks what is in an image.</li>
+  <li><strong>Object detection</strong> asks what is there and where, usually with bounding boxes.</li>
+  <li><strong>Semantic segmentation</strong> assigns a category to each pixel.</li>
+  <li><strong>Instance segmentation</strong> separates individual objects, including multiple objects of the same category.</li>
+</ul>
+
+<p>The task changes the system. Classification labels are relatively simple to collect, while segmentation needs detailed pixel-level annotations. A detection model must learn locations as well as categories. The evaluation has to match too: counting correct image labels is not enough if the job is to place a box or outline an object accurately.</p>
+
+<p>Many applications combine these tasks. A document system might locate text, recognize characters, and organize the result. A robot might detect an object, estimate its position, and then plan how to interact with it. If the final output is wrong, it helps to know whether the problem began with perception, localization, classification, or a later stage.</p>
+
+<h2 id="vision-transformers-treating-an-image-as-patches">Vision transformers: treating an image as patches</h2>
+
+<p>CNNs aren’t the only game in town. Vision transformers (ViTs) apply the transformer architecture—well known from language models—to images.</p>
+
+<p>A ViT divides an image into patches and converts each patch into an embedding, a numerical representation the model can process. It adds positional information so the model knows where the patches came from, then processes the sequence using self-attention and other transformer layers.</p>
+
+<p>Self-attention lets information from different patches interact. In principle, a patch can use context from far across the image, rather than only from a small local neighborhood. That can help the model combine local appearance with the broader scene. If a region is ambiguous by itself, the surrounding context may be useful.</p>
+
+<p>Patch size matters. Smaller patches preserve finer details but create longer sequences, making attention more expensive. Larger patches make the sequence shorter but can blur away small objects or boundaries. Some vision transformers process images hierarchically or restrict attention to local windows to balance context and computation.</p>
+
+<p>Vision transformers have become an important family of computer-vision models, especially when trained on large and diverse datasets. CNNs remain widely used, and hybrid models combine ideas from both. There isn’t one model architecture that wins every time. The data, task, model size, training strategy, and hardware all matter. A comparison that changes all of those at once doesn’t tell us that the architecture alone was responsible for the result.</p>
+
+<h2 id="can-a-computer-really-see">Can a computer really “see”?</h2>
+
+<p>A model can perform well on a benchmark and still fail when the input changes. Lighting, camera angle, image quality, background, and other details can all affect predictions. A model may rely on a correlation that happens to be useful in its training data but has nothing to do with the object it is supposed to recognize.</p>
+
+<p>That’s why it’s not enough to show a few successful predictions and declare victory. Classification models can be measured with accuracy, precision, and recall. Detection and segmentation need metrics that also account for where the model placed its boxes or boundaries. Evaluation should include examples that reflect the conditions where the system will actually be used.</p>
+
+<p>Visualizations can help us inspect a prediction. Activation maps and gradient-based methods can show which image regions are associated with a model output. If a classifier appears to focus on the right object, that’s useful information. It is not a complete explanation of the decision, though. The model is still doing numerical computation, not narrating its thought process in a little bubble over the image.</p>
+
+<h2 id="the-bigger-picture">The bigger picture</h2>
+
+<p>Computer vision is used in document processing, medical imaging, maps, manufacturing, robotics, accessibility tools, and plenty of other areas. The applications look different, but the challenge is similar: take visual measurements and turn them into a representation or decision that helps with a task.</p>
+
+<p>The field has moved from hand-designed features and carefully staged pipelines toward models that learn representations from data. CNNs made powerful use of local image structure and shared filters. Vision transformers brought attention-based processing of image patches into the mainstream. Both approaches continue to develop, and both are useful parts of the toolbox.</p>
+
+<p>So teaching a computer to see is not just feeding it pixels and waiting for wisdom to emerge. We have to decide what it should predict, give it data that represents the problem, train it to find useful patterns, and check whether those patterns hold up outside the training examples. The computer sees a grid of numbers. The interesting work is figuring out what it learned to do with them.</p>
+</div>
+    </article>
+  </main>
+  <footer class="py-8 text-center text-sm text-gray-500">© 2026 Pradyumna Sripada</footer>
+</body>
+</html>

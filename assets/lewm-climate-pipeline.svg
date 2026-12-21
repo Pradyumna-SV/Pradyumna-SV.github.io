@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" role="img" aria-labelledby="title desc">
+  <title id="title">ClimateBench to LeWorldModel evaluation pipeline</title>
+  <desc id="desc">Annual surface air temperature maps are resized and encoded as image observations, greenhouse gas forcing is supplied as the action, LeWorldModel predicts latent states, a trained decoder reconstructs temperature maps, and predictions are compared to SSP245 truth.</desc>
+  <rect width="960" height="330" rx="22" fill="#f8fafc"/>
+  <text x="480" y="42" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700" fill="#0f172a">From climate simulations to a LeWM forecast</text>
+  <g font-family="Inter,Arial,sans-serif">
+    <rect x="28" y="88" width="170" height="166" rx="15" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+    <text x="113" y="117" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">ClimateBench</text>
+    <rect x="60" y="133" width="106" height="65" rx="8" fill="#dbeafe"/>
+    <path d="M66 180c18-40 26 12 43-20s22 6 50-18v49H66z" fill="#f97316" opacity=".85"/>
+    <text x="113" y="219" text-anchor="middle" font-size="12" fill="#475569">annual tas map + CO₂</text>
+    <text x="113" y="237" text-anchor="middle" font-size="11" fill="#64748b">NetCDF</text>
+    <path d="M205 171h38m-10-9 12 9-12 9" stroke="#64748b" stroke-width="3" fill="none"/>
+    <rect x="255" y="88" width="180" height="166" rx="15" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+    <text x="345" y="117" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Prepare episode</text>
+    <text x="345" y="151" text-anchor="middle" font-size="13" fill="#334155">resize map to image</text>
+    <text x="345" y="175" text-anchor="middle" font-size="13" fill="#334155">map → observation</text>
+    <text x="345" y="199" text-anchor="middle" font-size="13" fill="#334155">forcing → action</text>
+    <text x="345" y="233" text-anchor="middle" font-size="11" fill="#64748b">HDF5 sequences</text>
+    <path d="M442 171h38m-10-9 12 9-12 9" stroke="#64748b" stroke-width="3" fill="none"/>
+    <rect x="492" y="88" width="180" height="166" rx="15" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+    <text x="582" y="117" text-anchor="middle" font-size="16" font-weight="700" fill="#1e3a8a">LeWorldModel</text>
+    <circle cx="582" cy="166" r="30" fill="#bfdbfe"/><text x="582" y="171" text-anchor="middle" font-size="14" font-weight="700" fill="#1e40af">latent</text>
+    <text x="582" y="219" text-anchor="middle" font-size="12" fill="#334155">predict next hidden state</text>
+    <text x="582" y="237" text-anchor="middle" font-size="11" fill="#64748b">conditioned on forcing</text>
+    <path d="M679 171h38m-10-9 12 9-12 9" stroke="#64748b" stroke-width="3" fill="none"/>
+    <rect x="729" y="88" width="203" height="166" rx="15" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+    <text x="830" y="117" text-anchor="middle" font-size="16" font-weight="700" fill="#065f46">Decode + evaluate</text>
+    <rect x="786" y="137" width="89" height="55" rx="7" fill="#fde68a"/>
+    <path d="M790 180c16-32 22 7 39-20s19 8 32-12v40h-71z" fill="#ea580c" opacity=".8"/>
+    <text x="830" y="216" text-anchor="middle" font-size="12" fill="#334155">reconstructed tas map</text>
+    <text x="830" y="237" text-anchor="middle" font-size="11" fill="#64748b">compare with SSP245 truth</text>
+  </g>
+  <text x="480" y="296" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="12" fill="#64748b">The encoder stays frozen; a decoder is trained to turn predicted latent representations back into temperature maps.</text>
+</svg>

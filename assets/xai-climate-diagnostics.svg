@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 410" role="img" aria-labelledby="title desc">
+  <title id="title">Climate model explanations need physical diagnostics</title>
+  <desc id="desc">Four checks for climate model behavior: conservation and physical consistency, counterfactual response to forcing changes, spatial map error, and error growth in an open-loop rollout. Conservation and counterfactual checks are presented as questions to test, not completed results.</desc>
+  <rect width="1040" height="410" rx="22" fill="#f8fafc"/>
+  <text x="520" y="42" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="23" font-weight="700" fill="#0f172a">A heatmap isn’t a climate explanation</text>
+  <text x="520" y="67" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" fill="#64748b">When the output is the climate, test whether the model behaves like the climate</text>
+  <g font-family="Inter,Arial,sans-serif">
+    <rect x="30" y="94" width="235" height="246" rx="15" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="281" y="94" width="235" height="246" rx="15" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="532" y="94" width="235" height="246" rx="15" fill="#fff" stroke="#60a5fa" stroke-width="2"/>
+    <rect x="783" y="94" width="227" height="246" rx="15" fill="#fff" stroke="#60a5fa" stroke-width="2"/>
+    <text x="147" y="125" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Physical consistency</text>
+    <circle cx="147" cy="190" r="39" fill="#ecfeff" stroke="#0891b2" stroke-width="2"/>
+    <path d="M147 160v58M118 189h58" stroke="#0891b2" stroke-width="3"/>
+    <path d="M120 176h20M154 204h20" stroke="#0e7490" stroke-width="5" stroke-linecap="round"/>
+    <text x="147" y="255" text-anchor="middle" font-size="12" fill="#334155">Check energy and moisture</text>
+    <text x="147" y="274" text-anchor="middle" font-size="12" fill="#334155">budgets and constraints</text>
+    <text x="147" y="312" text-anchor="middle" font-size="10" font-weight="600" fill="#64748b">diagnostic to run</text>
+
+    <text x="398" y="125" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Counterfactual forcing</text>
+    <path d="M315 210h165M324 214v-54" stroke="#94a3b8" stroke-width="2"/>
+    <path d="M330 200Q360 193 378 176T440 151" fill="none" stroke="#ef4444" stroke-width="3"/>
+    <path d="M330 205Q364 201 387 192T440 181" fill="none" stroke="#2563eb" stroke-width="3"/>
+    <text x="398" y="255" text-anchor="middle" font-size="12" fill="#334155">Change CO₂ forcing:</text>
+    <text x="398" y="274" text-anchor="middle" font-size="12" fill="#334155">does the response make sense?</text>
+    <text x="398" y="312" text-anchor="middle" font-size="10" font-weight="600" fill="#64748b">counterfactual test to run</text>
+
+    <text x="649" y="125" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Spatial pattern</text>
+    <ellipse cx="649" cy="190" rx="72" ry="42" fill="#dbeafe" stroke="#64748b" stroke-width="1.5"/>
+    <path d="M587 191q20-32 38-13t21 11 31-22q12 10 29 24t15 23H595Z" fill="#fb923c" opacity=".85"/>
+    <path d="M600 175q14 14 21 3m36 27q9-15 23-4" fill="none" stroke="#1d4ed8" stroke-width="6" opacity=".8"/>
+    <text x="649" y="255" text-anchor="middle" font-size="12" fill="#334155">Compare regional maps,</text>
+    <text x="649" y="274" text-anchor="middle" font-size="12" fill="#334155">not only the global mean</text>
+    <text x="649" y="312" text-anchor="middle" font-size="10" font-weight="600" fill="#2563eb">map comparison in this project</text>
+
+    <text x="896" y="125" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Open-loop drift</text>
+    <path d="M817 211h158M826 215v-55" stroke="#94a3b8" stroke-width="2"/>
+    <path d="M831 204 852 197 873 184 894 176 915 160 938 147 962 140" fill="none" stroke="#7c3aed" stroke-width="3"/>
+    <path d="M831 204 852 199 873 195 894 190 915 187 938 184 962 182" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="896" y="255" text-anchor="middle" font-size="12" fill="#334155">Track error as a rollout</text>
+    <text x="896" y="274" text-anchor="middle" font-size="12" fill="#334155">runs without new observations</text>
+    <text x="896" y="312" text-anchor="middle" font-size="10" font-weight="600" fill="#2563eb">latent drift in this project</text>
+  </g>
+  <text x="520" y="378" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="11" fill="#64748b">Illustrative diagnostic checklist; only the map comparison and latent rollout were evaluated in this project</text>
+</svg>

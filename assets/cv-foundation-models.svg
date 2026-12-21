@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 500" role="img" aria-labelledby="title desc">
+  <title id="title">One image, four computer vision jobs</title>
+  <desc id="desc">A schematic illustrated dog scene is sent to four vision foundation model styles: CLIP matches image and text, DINOv2 produces reusable visual features, SAM 3 returns a prompted mask, and a vision-language model answers a question about the image.</desc>
+  <rect width="1040" height="500" rx="22" fill="#f8fafc"/>
+  <text x="520" y="42" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="24" font-weight="700" fill="#0f172a">Same picture, four different jobs</text>
+  <text x="520" y="67" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" fill="#64748b">A conceptual sketch of the shift from fixed labels to reusable, promptable visual models</text>
+  <rect x="32" y="96" width="370" height="356" rx="16" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="217" y="124" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#334155">One input image</text>
+  <rect x="54" y="143" width="326" height="282" rx="12" fill="#dbeafe"/>
+  <circle cx="326" cy="190" r="25" fill="#fbbf24"/>
+  <path d="M55 323Q118 275 173 316T275 305T380 320V425H55Z" fill="#86b86b"/>
+  <path d="M55 360Q120 331 187 359T310 347T380 363V425H55Z" fill="#5d9b56"/>
+  <g fill="#a45a32" stroke="#78350f" stroke-width="4" stroke-linejoin="round">
+    <ellipse cx="213" cy="331" rx="66" ry="48"/>
+    <circle cx="263" cy="275" r="44"/>
+    <path d="M239 244Q202 216 211 268Q223 287 244 276Z"/>
+    <path d="M286 245Q319 221 311 266Q301 283 285 271Z"/>
+    <path d="M173 355Q160 388 178 399H198Q194 372 205 356Z"/>
+    <path d="M229 360Q225 389 244 399H264Q257 373 263 355Z"/>
+    <path d="M154 323Q116 318 131 348Q151 361 173 344Z"/>
+  </g>
+  <ellipse cx="276" cy="281" rx="19" ry="13" fill="#f8fafc"/>
+  <circle cx="282" cy="281" r="7" fill="#0f172a"/>
+  <ellipse cx="297" cy="302" rx="9" ry="6" fill="#1f2937"/>
+  <path d="M280 313Q292 322 304 312" fill="none" stroke="#431407" stroke-width="3" stroke-linecap="round"/>
+  <path d="M401 274H439" stroke="#94a3b8" stroke-width="3"/><path d="m430 266 10 8-10 8" fill="none" stroke="#94a3b8" stroke-width="3"/>
+  <g font-family="Inter,Arial,sans-serif">
+    <rect x="458" y="96" width="270" height="156" rx="15" fill="#fff" stroke="#93c5fd" stroke-width="2"/>
+    <rect x="746" y="96" width="262" height="156" rx="15" fill="#fff" stroke="#c4b5fd" stroke-width="2"/>
+    <rect x="458" y="274" width="270" height="156" rx="15" fill="#fff" stroke="#86efac" stroke-width="2"/>
+    <rect x="746" y="274" width="262" height="156" rx="15" fill="#fff" stroke="#fdba74" stroke-width="2"/>
+    <text x="478" y="125" font-size="17" font-weight="700" fill="#1d4ed8">CLIP · match</text>
+    <text x="478" y="151" font-size="12" fill="#475569">Compare the image with text</text>
+    <rect x="480" y="171" width="42" height="42" rx="8" fill="#dbeafe"/><circle cx="511" cy="183" r="6" fill="#fbbf24"/><path d="M484 205q12-17 22-5t14-2v12h-36z" fill="#65a30d"/>
+    <text x="535" y="188" font-size="12" fill="#334155">“a dog sitting in grass”</text>
+    <text x="535" y="207" font-size="11" fill="#2563eb">image ↔ language</text>
+    <text x="766" y="125" font-size="17" font-weight="700" fill="#7c3aed">DINOv2 · represent</text>
+    <text x="766" y="151" font-size="12" fill="#475569">Learn reusable visual features</text>
+    <g transform="translate(772 171)">
+      <rect width="18" height="18" fill="#60a5fa"/><rect x="20" width="18" height="18" fill="#a78bfa"/><rect x="40" width="18" height="18" fill="#f472b6"/><rect x="60" width="18" height="18" fill="#34d399"/>
+      <rect y="20" width="18" height="18" fill="#38bdf8"/><rect x="20" y="20" width="18" height="18" fill="#818cf8"/><rect x="40" y="20" width="18" height="18" fill="#fb7185"/><rect x="60" y="20" width="18" height="18" fill="#4ade80"/>
+    </g>
+    <text x="866" y="185" font-size="12" fill="#334155">features can support</text>
+    <text x="866" y="204" font-size="12" fill="#334155">many downstream tasks</text>
+    <text x="478" y="303" font-size="17" font-weight="700" fill="#15803d">SAM 3 · segment</text>
+    <text x="478" y="329" font-size="12" fill="#475569">A point or concept asks for a mask</text>
+    <rect x="480" y="345" width="74" height="57" rx="7" fill="#dbeafe"/>
+    <path d="M485 392q10-20 20-9t15-16 28 4v26h-63z" fill="#65a30d"/>
+    <path d="M508 369q16-10 29 3l3 24q-16 11-32-2z" fill="none" stroke="#22c55e" stroke-width="3" stroke-dasharray="5 3"/>
+    <circle cx="520" cy="381" r="4" fill="#ef4444"/>
+    <text x="566" y="366" font-size="12" fill="#334155">prompt → object mask</text>
+    <text x="566" y="386" font-size="11" fill="#15803d">image and video</text>
+    <text x="766" y="303" font-size="17" font-weight="700" fill="#c2410c">VLM · answer</text>
+    <text x="766" y="329" font-size="12" fill="#475569">Connect vision with language</text>
+    <path d="M768 349h214a9 9 0 0 1 9 9v32a9 9 0 0 1-9 9h-142l-19 15v-15h-53a9 9 0 0 1-9-9v-32a9 9 0 0 1 9-9Z" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>
+    <text x="780" y="372" font-size="11" fill="#7c2d12">“What is the dog doing?”</text>
+    <text x="780" y="390" font-size="11" font-weight="600" fill="#9a3412">“Sitting in the grass.”</text>
+  </g>
+  <text x="520" y="477" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="11" fill="#64748b">Illustrative outputs, not results from a single model run</text>
+</svg>

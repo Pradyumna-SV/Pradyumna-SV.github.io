@@ -3,115 +3,113 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="AI can make a prediction in seconds. The harder question is: can we work out why it made that prediction?">
-  <title>Decoding AI explainability: opening the black box | Pradyumna Sripada</title>
-  <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>How Opening the AI Black Box Gave Me Trust Issues | Pradyumna Sripada</title>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="How Opening the AI Black Box Gave Me Trust Issues" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="A clean heatmap can look like an explanation. I want to know whether it actually depends on the model." />
+<meta name="twitter:description" property="og:description" content="A clean heatmap can look like an explanation. I want to know whether it actually depends on the model." />
+<link rel="canonical" href="https://pradyumna-sv.github.io/writing/2026/12/19/understanding-explainable-ai/" />
+<meta property="og:url" content="https://pradyumna-sv.github.io/writing/2026/12/19/understanding-explainable-ai/" />
+<meta property="og:site_name" content="Pradyumna Sripada" />
+<meta property="og:image" content="https://pradyumna-sv.github.io/Pradyumna.jpg" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-19T00:00:00+00:00" />
+<meta property="article:modified_time" content="2026-12-19T00:00:00+00:00" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://pradyumna-sv.github.io/Pradyumna.jpg" />
+<meta name="twitter:title" content="How Opening the AI Black Box Gave Me Trust Issues" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2026-12-19T00:00:00+00:00","datePublished":"2026-12-19T00:00:00+00:00","description":"A clean heatmap can look like an explanation. I want to know whether it actually depends on the model.","headline":"How Opening the AI Black Box Gave Me Trust Issues","image":"https://pradyumna-sv.github.io/Pradyumna.jpg","mainEntityOfPage":{"@type":"WebPage","@id":"https://pradyumna-sv.github.io/writing/2026/12/19/understanding-explainable-ai/"},"url":"https://pradyumna-sv.github.io/writing/2026/12/19/understanding-explainable-ai/"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <link type="application/atom+xml" rel="alternate" href="https://pradyumna-sv.github.io/feed.xml" title="Pradyumna Sripada" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <style>body { font-family: Inter, sans-serif; }</style>
 </head>
-<body class="bg-gray-100 text-gray-800">
-  <header class="bg-white shadow-md">
-    <nav class="mx-auto flex max-w-3xl items-center justify-between px-6 py-4" aria-label="Main navigation">
-      <a href="/" class="font-bold text-gray-900 hover:text-blue-600">Pradyumna Sripada</a>
-      <a href="/writing/" class="font-medium text-blue-600 hover:underline">All writing</a>
+<body class="flex min-h-screen flex-col bg-gray-100 text-gray-800">
+  <header class="border-b border-gray-200 bg-white">
+    <nav class="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-x-8 gap-y-3 px-6 py-4" aria-label="Main navigation">
+      <a href="/" class="text-lg font-bold text-gray-900 hover:text-blue-600">Pradyumna Sripada</a>
+      <div class="flex gap-5 text-sm font-medium sm:gap-6 sm:text-base">
+        
+        
+        
+          
+          
+        <a href="/" class="border-b-2 border-transparent pb-1 text-gray-500 hover:text-blue-600">About</a>
+          
+        
+          
+          
+        <a href="/projects/" class="border-b-2 border-transparent pb-1 text-gray-500 hover:text-blue-600">Projects</a>
+          
+        
+          
+          
+        <a href="/experience/" class="border-b-2 border-transparent pb-1 text-gray-500 hover:text-blue-600">Experience</a>
+          
+        
+          
+          
+        <a href="/writing/" class="border-b-2 border-blue-600 pb-1 text-gray-900" aria-current="page">Writing</a>
+          
+        
+      </div>
     </nav>
   </header>
-  <main class="mx-auto max-w-3xl px-6 py-12">
-    <article class="rounded-xl bg-white p-8 shadow-lg md:p-12">
-      <p class="text-sm text-gray-500"><time datetime="2026-12-19T00:00:00+00:00">December 19, 2026</time></p>
-      <h1 class="mt-3 text-3xl font-extrabold text-gray-900 md:text-4xl">Decoding AI explainability: opening the black box</h1>
-      <div class="prose prose-lg mt-8 max-w-none leading-relaxed text-gray-700"><p>Imagine you have a friend who can do complex calculations in seconds, learn a topic in minutes, and predict what you’re going to ask before you ask it. Pretty powerful, right?</p>
 
-<p>Now imagine you have no idea how they got the answer. They just hand it over with the confidence of someone who definitely did the homework, and you’re supposed to trust them.</p>
+  <main class="mx-auto w-full max-w-4xl flex-1 px-6 py-10">
+<article class="mx-auto max-w-3xl rounded-xl bg-white p-8 shadow-sm ring-1 ring-gray-200 md:p-12">
+  <p class="text-sm text-gray-500"><time datetime="2026-12-19T00:00:00+00:00">December 19, 2026</time></p>
+  <h1 class="mt-3 text-3xl font-extrabold text-gray-900 md:text-4xl">How Opening the AI Black Box Gave Me Trust Issues</h1>
+  <div class="prose prose-lg mt-8 max-w-none leading-relaxed text-gray-700"><p><em>Adapted from notes I wrote back in undergrad (2023), updated in 2026 with a few more scars.</em></p>
 
-<p>That’s the problem with many machine-learning systems. They can make useful predictions, but it can be hard to tell what information they used or how they arrived at an output. This is often called the <strong>black-box problem</strong>. Explainable artificial intelligence, or <strong>XAI</strong>, is the attempt to look inside that box and make a model’s behavior more understandable.</p>
+<p>A colorful heatmap can make a model look like it explained itself. Sometimes it just colored the pixels. That difference matters when a prediction affects a loan, diagnosis, or someone’s freedom.</p>
 
-<p>This matters most when a prediction affects something real: a medical decision, a financial application, a legal process, or the control of a vehicle. “The model said so” is not a satisfying explanation when the consequences are serious.</p>
+<p>Explainable AI (XAI) is a toolbox for asking what a model used, how it behaved, and where it might be taking a shortcut. Those are different questions. A ranked feature list, a local surrogate, and an image heatmap are not interchangeable answers.</p>
 
-<h2 id="from-explicit-rules-to-learned-models">From explicit rules to learned models</h2>
+<h2 id="shap-contributions-relative-to-a-baseline">SHAP: contributions relative to a baseline</h2>
 
-<p>Early AI systems were often built around explicit rules, logic, or decision trees. If a tree says “if A, go left; if B, go right,” you can follow the path that produced its answer. Rule-based systems can make their criteria visible directly.</p>
+<p>SHAP borrows Shapley values from cooperative game theory. It estimates how much each feature contributes to a prediction compared with a reference value, averaging over different groups of the other features.</p>
 
-<p>Machine learning changed the arrangement. Instead of writing every rule by hand, we give a model examples and let it learn parameters that help make predictions. Neural networks do this through layers of computations, adjusting weights during training to reduce error. A network can contain millions—or billions—of parameters. It can be very good at finding patterns without giving us a tidy list of human-readable rules for those patterns.</p>
+<p>That “compared with” carries a lot of weight. Change the baseline and the contributions can change. Correlated features can also make it ambiguous which feature deserves credit. SHAP gives a structured attribution under chosen assumptions; it doesn’t make those assumptions disappear.</p>
 
-<p>Artificial neural networks have been around for decades. The early perceptron was a simplified mathematical model inspired by a neuron. Later, multi-layer networks and improved training methods made it possible to learn more complex relationships. In a neural network, information passes through layers; during training, backpropagation and gradient-based optimization adjust the weights so the model’s outputs better match its examples.</p>
+<h2 id="lime-a-model-imitation-near-one-example">LIME: a model imitation near one example</h2>
 
-<p>More layers and parameters can give a model the capacity to learn rich patterns. They also make it harder to trace a particular output back to an intuitive reason. The connection between a learned weight and a real-world concept is usually not “this weight means the model saw a cat.” Sadly, the weights do not come with helpful labels.</p>
+<p>LIME perturbs one input, queries the model, and fits a simpler surrogate around that example. The surrogate is local. It does not explain the whole model, and it can change if the neighborhood, perturbations, or random seed change.</p>
 
-<p>Neural networks aren’t the only models that can be difficult to interpret. Ensembles and support vector machines can also have complicated decision behavior. And there isn’t one universal definition of an explanation. Do we want to know which features mattered for one prediction? How the model behaves overall? Whether it’s using a shortcut? Those are different questions, so they need different tools.</p>
+<p>The perturbations need to be plausible, too. Hiding half a photo can create an image the model would never see in real life. Changing one column in a table while leaving a tightly related column untouched can create an impossible person. The explanation describes the model’s responses to the examples we chose to show it.</p>
 
-<h2 id="a-few-ways-to-sort-explanation-methods">A few ways to sort explanation methods</h2>
+<h2 id="heatmaps-persuasive-but-not-self-validating">Heatmaps: persuasive, but not self-validating</h2>
 
-<p>One distinction is whether a method needs to know the model’s internal structure.</p>
+<p>Grad-CAM uses gradients and convolutional feature maps to highlight image regions associated with an output. If a bird classifier lights up the bird, that’s a useful clue. It is not a transcript of the model’s reasoning.</p>
 
-<p><strong>Model-specific methods</strong> are designed for a particular family of models. A method for a convolutional neural network, for example, may use the network’s feature maps and gradients. It can take advantage of that structure, but it may not carry over to a completely different model.</p>
+<p>The classic <a href="https://papers.nips.cc/paper/8160-sanity-checks-for-saliency-maps">saliency sanity checks</a> by Adebayo and colleagues asked a basic question: does the explanation change when the model’s weights or training labels are randomized? Some popular maps stayed surprisingly similar, sometimes looking like generic edge detectors. A plausible-looking heatmap is not enough; an explanation should depend on the model it claims to explain. The result challenged some methods, not every attribution method in existence.</p>
 
-<p><strong>Model-agnostic methods</strong> treat the model like something we can query: give it inputs, observe its outputs, and study the relationship. This makes the methods more flexible, but their explanations still depend on how the inputs are changed, which outputs are examined, and what assumptions are made.</p>
+<p><img src="/assets/xai-saliency-sanity-check.svg" alt="Schematic saliency sanity check comparing trained and randomized model attributions with an edge-detector control." /></p>
 
-<p>Explanations can also be <strong>local</strong> or <strong>global</strong>. A local explanation concerns one example or a small neighborhood around it. A global explanation tries to summarize behavior across many examples. A local explanation is not a miniature manual for the whole model. Models can behave differently in different regions of their input space.</p>
+<h2 id="where-interpretability-is-going">Where interpretability is going</h2>
 
-<p>Some methods assign importance to input features. Others visualize image regions, fit a simpler model to imitate a complex one, or find similar examples. These are all ways to inspect behavior, but they do not mean the same thing. A heatmap, a ranked feature list, and a set of similar cases answer different questions.</p>
+<p>Mechanistic interpretability tries to inspect what happens inside a network: which features activate, how attention heads and other components interact, and what small circuits contribute to an output. Probing, sparse autoencoders, and circuit tracing are among the tools people use. The aim is more ambitious than painting importance over an input, but a feature label is still a hypothesis until interventions and other checks support it. <a href="https://transformer-circuits.pub/2025/attribution-graphs/methods.html">Anthropic’s circuit-tracing work</a> is one recent example.</p>
 
-<h2 id="shap-how-much-did-each-feature-contribute">SHAP: how much did each feature contribute?</h2>
+<p>In science, good explanations often look less like a heatmap and more like a diagnostic test. A Grad-CAM blob over the Pacific tells me little about whether a climate model respects energy or moisture constraints. I’d rather test physical consistency, change the forcing and check the response, compare the spatial errors, and measure how predictions drift during an open-loop rollout. Those tests tell us whether the model behaves like the system we’re trying to represent.</p>
 
-<p>SHapley Additive exPlanations (SHAP) uses Shapley values from cooperative game theory. Imagine the features of an input as players in a game and the model’s prediction as the outcome. SHAP estimates each feature’s average contribution across possible groups of the other features.</p>
+<p><img src="/assets/xai-climate-diagnostics.svg" alt="Climate model diagnostics: physical consistency, counterfactual forcing, spatial map comparison, and open-loop rollout drift." /></p>
 
-<p>For one prediction, SHAP values can show which features moved the output up or down relative to a reference value. Across many examples, they can help show which features commonly influence predictions and how their effects vary.</p>
-
-<p>The idea is appealing because it gives a principled way to divide a prediction into feature contributions. The catch is that exact calculations can be expensive, so implementations often approximate them or use faster algorithms for particular model types. The result also depends on what counts as a missing feature and which reference data is used. If those choices don’t make sense for the problem, a very precise-looking plot can still tell a confusing story.</p>
-
-<p>For example, suppose two input features tend to move together. The model may use their shared signal, and it may not be obvious how to assign that influence separately to each one. SHAP gives a way to distribute contributions under its assumptions; it doesn’t make correlated features magically independent.</p>
-
-<h2 id="lime-imitate-the-model-nearby">LIME: imitate the model nearby</h2>
-
-<p>Local Interpretable Model-agnostic Explanations (LIME) asks a local question: what simpler model can imitate the complex model around this particular example?</p>
-
-<p>LIME makes perturbed versions of an input, queries the model for predictions, then fits an interpretable surrogate—perhaps a sparse linear model or a small decision tree—to those nearby results. For an image, it can group pixels into superpixels and hide selected regions. If removing one region changes the prediction, that region may be important to the local behavior being studied.</p>
-
-<p>The key phrase is <em>around this example</em>. LIME is not claiming that the surrogate explains the black box everywhere. Change the neighborhood, perturbation method, or random seed, and you may get a different local picture.</p>
-
-<p>There’s another practical issue: the perturbations need to make sense. Hiding a patch of an image can create a weird input the model would never normally see. Perturbing one word in a sentence can change the grammar or meaning. In tabular data, changing one column while leaving a tightly related column untouched can create an impossible combination. The explanation depends on the examples we ask the model to judge, so it’s worth asking whether those examples are realistic.</p>
-
-<h2 id="looking-at-images-cam-and-grad-cam">Looking at images: CAM and Grad-CAM</h2>
-
-<p>For image models, a visual explanation can make a prediction easier to inspect. Class Activation Mapping (CAM) creates a heatmap of image regions associated with a class. The original CAM method relies on a particular network structure, including global average pooling before the classifier.</p>
-
-<p>Gradient-weighted CAM (Grad-CAM) generalizes the idea to many convolutional networks. It looks at gradients of a target output with respect to feature maps in a convolutional layer, combines those feature maps into a coarse localization map, and overlays the result on the input image.</p>
-
-<p>If the model says “bird” and the heatmap lights up a bird-shaped region, that is at least a more interesting story than the model focusing entirely on the corner watermark. But the heatmap is not the model narrating its thoughts. It has limited resolution, and it tells us something about the model’s sensitivity to image regions—not a complete, human-style chain of reasoning. Grad-CAM++ and other methods adjust how visual importance is computed, but no heatmap gets to be treated as an unquestionable explanation just because it looks convincing.</p>
-
-<p>Other approaches propagate relevance through a network or compare predictions after changing inputs. Each comes with its own idea of what “important” means. Pick the tool based on the question, not because the visualization looks nice in a slide deck.</p>
-
-<h2 id="where-explanations-are-useful">Where explanations are useful</h2>
-
-<p>In medicine, a model might help identify patterns in a scan. An explanation can help a clinician or developer check which image regions or features influenced the output, investigate mistakes, and spot reliance on irrelevant artifacts. That can be useful when evaluating a system, but it doesn’t replace clinical judgment or testing on the populations where the system will be used.</p>
-
-<p>In criminal justice and other high-impact decisions, explanations can help auditors examine which inputs influence a risk score and how behavior differs across groups. That’s important work, but fairness is bigger than a feature-importance chart. The data, labels, decision process, and consequences all matter. A system can produce a very legible explanation for a biased decision. Clarity is not the same thing as fairness.</p>
-
-<p>For natural-language systems, feature attribution can help show which words influenced a classification. For autonomous systems, engineers may want to inspect how perception and control components respond to unusual scenes. In both settings, explanations can help with debugging and oversight—but direct tests of behavior are still part of the job.</p>
-
-<h2 id="how-do-we-know-an-explanation-is-any-good">How do we know an explanation is any good?</h2>
-
-<p>A useful explanation should answer the question we actually care about. Does it reflect the model’s behavior? Does it stay reasonably stable when irrelevant details change? Can the person using it understand it? Does it help find errors or make a decision? A method can score well on one of those questions and badly on another.</p>
-
-<p>One idea is <strong>faithfulness</strong>: if an explanation says a feature mattered, does changing or removing that feature actually affect the model’s output? Another is <strong>stability</strong>: do tiny, irrelevant changes produce a wildly different explanation? Stability by itself is not enough—a consistently wrong explanation is still wrong—but instability makes the result difficult to use.</p>
-
-<p>And then there’s the audience. A developer may want detailed evidence about model internals. An auditor may want to compare behavior across groups. A clinician may need an explanation that fits into a real workflow. A technically sophisticated explanation can be useless if the intended person can’t make sense of it; a simple one can be dangerous if it hides the part that matters.</p>
-
-<p>It is also important to distinguish explaining a model from explaining the world. If a feature influences a prediction, that does not prove it causes the real-world outcome. Correlated inputs can share or obscure attribution, and models can be confidently wrong for reasons that are not obvious from the prediction alone.</p>
-
-<p>The baseline matters too. If SHAP says a feature raised a prediction, that means it raised it relative to some reference. Change the reference and the contributions can change. For images, “hide this region” may create an input that does not look like a real image. For missing tabular data, there may be no single natural value that means “absent.” These are not reasons to throw the methods away; they’re reasons to know what question the numbers are answering.</p>
-
-<h2 id="xai-is-a-toolbox-not-a-magic-decoder-ring">XAI is a toolbox, not a magic decoder ring</h2>
-
-<p>SHAP can distribute prediction contributions across features. LIME can fit a simpler approximation near one example. CAM and Grad-CAM can highlight image regions associated with a network output. These methods can help us inspect a model, communicate its behavior, and find places where it might be taking a shortcut.</p>
-
-<p>But “the model is explainable” is too broad a claim to be very useful on its own. What we can say is that a particular method gives us a particular view of a model under particular assumptions. That view can be valuable—especially when we use it to ask better questions, test the model, and check whether it’s learning something meaningful.</p>
-
-<p>The goal isn’t to make every model perfectly transparent. It’s to stop treating a prediction as if it arrived by magic, and to have better ways to ask: <em>why this answer, and should I trust it?</em></p>
+<p>That’s the XAI lesson I keep coming back to: clarity is not the same thing as fairness, and a picture of importance is not proof of understanding. XAI is a toolbox, not a magic decoder ring. Use the tool that answers the question, then test the answer.</p>
 </div>
-    </article>
+</article>
+<p class="mx-auto mt-6 max-w-3xl"><a href="/writing/" class="font-medium text-blue-600 hover:underline">← All writing</a></p>
+
   </main>
-  <footer class="py-8 text-center text-sm text-gray-500">© 2026 Pradyumna Sripada</footer>
+
+  <footer class="border-t border-gray-200 py-6 text-center text-sm text-gray-500">
+    <a href="mailto:svpradyumna01@gmail.com" class="hover:text-blue-600">svpradyumna01@gmail.com</a>
+    · © 2026 Pradyumna Sripada
+  </footer>
 </body>
 </html>

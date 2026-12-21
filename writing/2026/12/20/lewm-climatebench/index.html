@@ -3,28 +3,74 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="I took a model built to help robot arms move blocks, fed it climate simulations, and compared the result with ClimateBench’s random-forest baseline.">
   <title>I asked a robot world model to predict climate | Pradyumna Sripada</title>
-  <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="I asked a robot world model to predict climate" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="I took a model built to help robot arms move blocks, fed it climate simulations, and compared the result with ClimateBench’s random-forest baseline." />
+<meta name="twitter:description" property="og:description" content="I took a model built to help robot arms move blocks, fed it climate simulations, and compared the result with ClimateBench’s random-forest baseline." />
+<link rel="canonical" href="https://pradyumna-sv.github.io/writing/2026/12/20/lewm-climatebench/" />
+<meta property="og:url" content="https://pradyumna-sv.github.io/writing/2026/12/20/lewm-climatebench/" />
+<meta property="og:site_name" content="Pradyumna Sripada" />
+<meta property="og:image" content="https://pradyumna-sv.github.io/Pradyumna.jpg" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-20T00:00:00+00:00" />
+<meta property="article:modified_time" content="2026-12-20T00:00:00+00:00" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://pradyumna-sv.github.io/Pradyumna.jpg" />
+<meta name="twitter:title" content="I asked a robot world model to predict climate" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2026-12-20T00:00:00+00:00","datePublished":"2026-12-20T00:00:00+00:00","description":"I took a model built to help robot arms move blocks, fed it climate simulations, and compared the result with ClimateBench’s random-forest baseline.","headline":"I asked a robot world model to predict climate","image":"https://pradyumna-sv.github.io/Pradyumna.jpg","mainEntityOfPage":{"@type":"WebPage","@id":"https://pradyumna-sv.github.io/writing/2026/12/20/lewm-climatebench/"},"url":"https://pradyumna-sv.github.io/writing/2026/12/20/lewm-climatebench/"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <link type="application/atom+xml" rel="alternate" href="https://pradyumna-sv.github.io/feed.xml" title="Pradyumna Sripada" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <style>body { font-family: Inter, sans-serif; }</style>
 </head>
-<body class="bg-gray-100 text-gray-800">
-  <header class="bg-white shadow-md">
-    <nav class="mx-auto flex max-w-3xl items-center justify-between px-6 py-4" aria-label="Main navigation">
-      <a href="/" class="font-bold text-gray-900 hover:text-blue-600">Pradyumna Sripada</a>
-      <a href="/writing/" class="font-medium text-blue-600 hover:underline">All writing</a>
+<body class="flex min-h-screen flex-col bg-gray-100 text-gray-800">
+  <header class="border-b border-gray-200 bg-white">
+    <nav class="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-x-8 gap-y-3 px-6 py-4" aria-label="Main navigation">
+      <a href="/" class="text-lg font-bold text-gray-900 hover:text-blue-600">Pradyumna Sripada</a>
+      <div class="flex gap-5 text-sm font-medium sm:gap-6 sm:text-base">
+        
+        
+        
+          
+          
+        <a href="/" class="border-b-2 border-transparent pb-1 text-gray-500 hover:text-blue-600">About</a>
+          
+        
+          
+          
+        <a href="/projects/" class="border-b-2 border-transparent pb-1 text-gray-500 hover:text-blue-600">Projects</a>
+          
+        
+          
+          
+        <a href="/experience/" class="border-b-2 border-transparent pb-1 text-gray-500 hover:text-blue-600">Experience</a>
+          
+        
+          
+          
+        <a href="/writing/" class="border-b-2 border-blue-600 pb-1 text-gray-900" aria-current="page">Writing</a>
+          
+        
+      </div>
     </nav>
   </header>
-  <main class="mx-auto max-w-3xl px-6 py-12">
-    <article class="rounded-xl bg-white p-8 shadow-lg md:p-12">
-      <p class="text-sm text-gray-500"><time datetime="2026-12-20T00:00:00+00:00">December 20, 2026</time></p>
-      <h1 class="mt-3 text-3xl font-extrabold text-gray-900 md:text-4xl">I asked a robot world model to predict climate</h1>
-      <div class="prose prose-lg mt-8 max-w-none leading-relaxed text-gray-700"><p>LeWorldModel is a 15-million-parameter model designed to help robotic arms move blocks around by looking at pixels. So, naturally, I gave it decades of climate simulations and asked it to predict global temperature patterns.</p>
 
-<p>And I am shocked-<em>shocked!</em>-that it did not solve global warming.</p>
+  <main class="mx-auto w-full max-w-4xl flex-1 px-6 py-10">
+<article class="mx-auto max-w-3xl rounded-xl bg-white p-8 shadow-sm ring-1 ring-gray-200 md:p-12">
+  <p class="text-sm text-gray-500"><time datetime="2026-12-20T00:00:00+00:00">December 20, 2026</time></p>
+  <h1 class="mt-3 text-3xl font-extrabold text-gray-900 md:text-4xl">I asked a robot world model to predict climate</h1>
+  <div class="prose prose-lg mt-8 max-w-none leading-relaxed text-gray-700"><p>LeWorldModel is a 15-million-parameter model designed to help robotic arms move blocks around by looking at pixels. So, naturally, I gave it decades of climate simulations and asked it to predict global temperature patterns.</p>
 
-<p>World models are having a moment. The pitch is that a model can learn how an environment changes, then use that learned picture of the world to predict what happens next. If the “world” is a robot moving blocks, that sounds useful. If the world is the climate, surely predicting what greenhouse-gas forcing does to temperature maps should be a breeze, right?</p>
+<p>And I am shocked (<em>shocked!</em>) that it did not solve global warming.</p>
+
+<p>World models are having a moment. The pitch is that a model can learn how an environment changes, then use that learned picture of the world to predict what happens next. So, surely predicting what greenhouse-gas forcing does to temperature maps should be a breeze, right?</p>
 
 <p>Terrible logic (Actually horrible). Here’s what happened.</p>
 
@@ -32,9 +78,13 @@
 
 <p>ClimateBench contains simulated climate data from NorESM2, including annual surface-air-temperature maps and the forcing associated with different scenarios. LeWorldModel expects an image-like observation and an action for each step, so I wrote a converter to turn the gridded NetCDF data into HDF5 training episodes.</p>
 
-<p>For this experiment, the observation was a global surface-air-temperature (<code class="language-plaintext highlighter-rouge">tas</code>) map and the action was greenhouse-gas forcing. The model learned a sequence of annual climate states conditioned on that forcing. I then froze the encoder, trained a decoder to turn its latent representations back into temperature maps, and evaluated the decoded predictions against the SSP245 test scenario (greenhouse gas emissions peak around mid-century and stabilize at an additional radiative forcing of 4.5 W/m² by 2100 A.K.A. Sky fire get big. Earth get warm. Tribe live… maybe.)</p>
+<p>For this experiment, the observation was a global surface-air-temperature (<code class="language-plaintext highlighter-rouge">tas</code>) map and the action was greenhouse-gas forcing. The model learned a sequence of annual climate states conditioned on that forcing. I then froze the encoder, trained a decoder to turn its latent representations back into temperature maps, and evaluated the decoded predictions against the SSP245 test scenario (SSP245 just means that greenhouse gas emissions peak around mid-century and stabilize at an additional radiative forcing of 4.5 W/m² by 2100 A.K.A. Sky fire get big. Earth get warm. Tribe live… maybe.)</p>
 
 <p>A robot benchmark does not come with a “climate mode” button (I still argue that if you’re gonna call it a world model, it should…..model the world….). I had to make the formats meet first: NetCDF to HDF5, climate fields to image-shaped inputs, forcing to actions, latent predictions back to maps. And after channeling my inner Mario, the plumbing was done.</p>
+
+<p><img src="/assets/lewm-climate-pipeline.svg" alt="Diagram of the climate data conversion, LeWorldModel latent prediction, and decoder evaluation pipeline." /></p>
+
+<p><em>The encoder stays frozen, and a trained decoder maps predicted latent representations back to temperature fields.</em></p>
 
 <h2 id="the-scorecard">The scorecard</h2>
 
@@ -71,6 +121,10 @@
 
 <p>The random forest wins the total score by a lot. The interesting detail is that the LeWorldModel run has the lower R2E, but much worse spatial NRMSE. It follows the global-mean temperature trajectory better on this score, while doing a poorer job of reproducing the spatial pattern. Once ClimateBench weights the global score by five and adds the spatial score, the random forest comes out ahead.</p>
 
+<p><img src="/assets/climatebench-score.svg" alt="ClimateBench total score comparison for LeWorldModel plus decoder and the random forest baseline. Lower is better." /></p>
+
+<p><img src="/assets/lewm-ssp245-map-comparison.png" alt="ClimateBench reference maps, LeWM decoder outputs, and their difference, averaged over SSP245 2080–2100." /></p>
+
 <p>A basic Random Forest beating a much fancier model on a structured prediction task is a pain many FinTech data scientists know intimately: sometimes you carefully train an LSTM and an XGBoost model strolls in and takes the benchmark.</p>
 
 <h2 id="why-try-this-at-all">Why try this at all?</h2>
@@ -79,11 +133,13 @@
 
 <p>Climate emulation asks for something different. The distribution in space and time matters. A model that captures broad patterns in a compressed space can still struggle when those representations are decoded back into geographically specific values.</p>
 
-<p>I also looked at how the latent rollout drifted over a 20-year open-loop prediction. For the single start available in the 2080–2100 SSP245 window, latent L2 error was about 1.1 after one year and about 8.9 after 20 years and that is roughly <strong>8× farther from the encoded target</strong>. The model predicts each next state from its previous prediction, so it gets no new observed state to pull the rollout back toward the simulated trajectory.</p>
+<p>I also looked at how the latent rollout drifted over a 20-year open-loop prediction. For the single start available in the 2080–2100 SSP245 window, latent L2 error was about 1.1 after one year and about 8.9 after 20 years, roughly <strong>8× farther from the encoded target than after the first year</strong>. The model predicts each next state from its previous prediction, so it gets no new observed state to pull the rollout back toward the simulated trajectory.</p>
 
 <p><img src="/assets/latent_drift_horizon.png" alt="Mean latent-space L2 error over the open-loop rollout, compared with the oracle latent motion." /></p>
 
-<p>In the real climate system, local variations in heat, wind, and moisture interact and compound. Which means that a tiny mistake in one year snowballs. Because LeWorldModel has no built-in physical constraints (like energy or moisture conservation), nothing stops it from quietly hallucinating or deleting physics until the whole 20-year rollout goes off the rails. If you actually want a model to respect the planet, you need Physics-Informed Neural Networks (PINNs) or differentiable conservation layers that make these constraints a matter of construction (say that five times fast).</p>
+<p><img src="/assets/lewm-ssp245-rollout-map.png" alt="Approximate SSP245 temperature maps decoded from the open-loop LeWM rollout at 2080, 2090, and 2100, alongside reference maps and rollout-only differences." /></p>
+
+<p>In the real climate system, local variations in heat, wind, and moisture interact and compound. Which means that a tiny mistake in one year snowballs. Because LeWorldModel has no built-in physical constraints (like energy or moisture conservation), nothing stops it from quietly hallucinating or deleting physics until the whole 20-year rollout goes off the rails. If you actually want a model to respect the planet, one way forward is physics-informed approaches, like Physics-Informed Neural Networks (PINNs) or differentiable conservation layers, that make these constraints a matter of construction (say that five times fast).</p>
 
 <h2 id="what-i-got-out-of-it">What I got out of it</h2>
 
@@ -96,8 +152,14 @@ But I think that seeing LeWM track the global mean reasonably well while complet
 
 <p><strong>Benchmark:</strong> <a href="https://github.com/duncanwp/ClimateBench">ClimateBench</a></p>
 </div>
-    </article>
+</article>
+<p class="mx-auto mt-6 max-w-3xl"><a href="/writing/" class="font-medium text-blue-600 hover:underline">← All writing</a></p>
+
   </main>
-  <footer class="py-8 text-center text-sm text-gray-500">© 2026 Pradyumna Sripada</footer>
+
+  <footer class="border-t border-gray-200 py-6 text-center text-sm text-gray-500">
+    <a href="mailto:svpradyumna01@gmail.com" class="hover:text-blue-600">svpradyumna01@gmail.com</a>
+    · © 2026 Pradyumna Sripada
+  </footer>
 </body>
 </html>

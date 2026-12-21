@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-labelledby="title desc">
+  <title id="title">Kociemba two phase cube search</title>
+  <desc id="desc">Phase one searches for a cube state with oriented corners and edges and the four middle slice edges in the slice. Phase two searches from that subgroup to solved using a restricted move set.</desc>
+  <rect width="900" height="300" rx="22" fill="#f8fafc"/>
+  <text x="450" y="42" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700" fill="#0f172a">Turn one huge search into two structured searches</text>
+  <g font-family="Inter,Arial,sans-serif">
+    <rect x="35" y="75" width="235" height="178" rx="16" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+    <text x="152" y="105" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Scrambled cube</text>
+    <g transform="translate(108 125)">
+      <rect x="0" y="0" width="38" height="38" rx="5" fill="#ef4444"/><rect x="42" y="0" width="38" height="38" rx="5" fill="#facc15"/><rect x="84" y="0" width="38" height="38" rx="5" fill="#3b82f6"/>
+      <rect x="0" y="42" width="38" height="38" rx="5" fill="#22c55e"/><rect x="42" y="42" width="38" height="38" rx="5" fill="#f97316"/><rect x="84" y="42" width="38" height="38" rx="5" fill="#ef4444"/>
+      <rect x="0" y="84" width="38" height="38" rx="5" fill="#facc15"/><rect x="42" y="84" width="38" height="38" rx="5" fill="#3b82f6"/><rect x="84" y="84" width="38" height="38" rx="5" fill="#22c55e"/>
+    </g>
+    <path d="M285 163h65" stroke="#64748b" stroke-width="4"/><path d="m340 153 14 10-14 10" fill="none" stroke="#64748b" stroke-width="4"/>
+    <rect x="365" y="75" width="235" height="178" rx="16" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+    <text x="482" y="105" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">Phase 1: enter subgroup</text>
+    <text x="482" y="137" text-anchor="middle" font-size="14" fill="#334155">Edge orientation = solved</text>
+    <text x="482" y="160" text-anchor="middle" font-size="14" fill="#334155">Corner orientation = solved</text>
+    <text x="482" y="183" text-anchor="middle" font-size="14" fill="#334155">Middle edges in middle slice</text>
+    <text x="482" y="222" text-anchor="middle" font-size="13" font-weight="600" fill="#2563eb">18 face turns available</text>
+    <path d="M615 163h65" stroke="#64748b" stroke-width="4"/><path d="m670 153 14 10-14 10" fill="none" stroke="#64748b" stroke-width="4"/>
+    <rect x="695" y="75" width="170" height="178" rx="16" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+    <text x="780" y="105" text-anchor="middle" font-size="18" font-weight="700" fill="#065f46">Phase 2</text>
+    <g transform="translate(741 123)">
+      <rect x="0" y="0" width="25" height="25" rx="4" fill="#fff"/><rect x="29" y="0" width="25" height="25" rx="4" fill="#fff"/><rect x="58" y="0" width="25" height="25" rx="4" fill="#fff"/>
+      <rect x="0" y="29" width="25" height="25" rx="4" fill="#fff"/><rect x="29" y="29" width="25" height="25" rx="4" fill="#fff"/><rect x="58" y="29" width="25" height="25" rx="4" fill="#fff"/>
+      <rect x="0" y="58" width="25" height="25" rx="4" fill="#fff"/><rect x="29" y="58" width="25" height="25" rx="4" fill="#fff"/><rect x="58" y="58" width="25" height="25" rx="4" fill="#fff"/>
+    </g>
+    <text x="780" y="226" text-anchor="middle" font-size="13" font-weight="600" fill="#047857">U D R² L² F² B²</text>
+    <text x="450" y="282" text-anchor="middle" font-size="12" fill="#64748b">Each phase searches coordinates and uses pruning bounds to skip branches that cannot fit the remaining depth.</text>
+  </g>
+</svg>

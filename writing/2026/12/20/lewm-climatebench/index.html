@@ -34,7 +34,7 @@
 
 <p>For this experiment, the observation was a global surface-air-temperature (<code class="language-plaintext highlighter-rouge">tas</code>) map and the action was greenhouse-gas forcing. The model learned a sequence of annual climate states conditioned on that forcing. I then froze the encoder, trained a decoder to turn its latent representations back into temperature maps, and evaluated the decoded predictions against the SSP245 test scenario (greenhouse gas emissions peak around mid-century and stabilize at an additional radiative forcing of 4.5 W/m² by 2100 A.K.A. Sky fire get big. Earth get warm. Tribe live… maybe.)</p>
 
-<p>A robot benchmark does not come with a “climate mode” button (I still argue that if you’re gonna call it a world model, it should…..model the world….). I had to make the formats meet first: NetCDF to HDF5, climate fields to image-shaped inputs, forcing to actions, latent predictions back to maps. And after chanelling my inner Mario, the plumbing was done.</p>
+<p>A robot benchmark does not come with a “climate mode” button (I still argue that if you’re gonna call it a world model, it should…..model the world….). I had to make the formats meet first: NetCDF to HDF5, climate fields to image-shaped inputs, forcing to actions, latent predictions back to maps. And after channeling my inner Mario, the plumbing was done.</p>
 
 <h2 id="the-scorecard">The scorecard</h2>
 
